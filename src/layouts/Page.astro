@@ -1,0 +1,66 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '@fontsource-variable/geist/wght.css';
+import '@fontsource-variable/geist-mono/wght.css';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Court from '../components/Court.astro';
+import { person } from '../data/content';
+import { points, start } from '../data/points';
+
+interface Props { id: string }
+const { id } = Astro.props;
+const tabs = [start, ...points];
+const tab = tabs.find((t) => t.id === id)!;
+const name = `${person.first} ${person.last}`;
+---
+
+<!doctype html>
+<html lang="en" data-surface="hard" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{id === start.id ? `${name}, software engineer` : `${tab.label} | ${name}`}</title>
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content={person.intro} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      try {
+        const s = localStorage.getItem('surface');
+        if (['hard', 'clay', 'grass'].includes(s)) document.documentElement.dataset.surface = s;
+      } catch {}
+      // Listens here, not in match.ts, so a click while the page is loading still counts.
+      document.addEventListener('change', (e) => {
+        if (e.target.name !== 'surface') return;
+        document.documentElement.dataset.surface = e.target.value;
+        try {
+          localStorage.setItem('surface', e.target.value);
+        } catch {} // Private browsing: the choice just lasts for this visit.
+      });
+    </script>
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="top">
+      <a class="home" href="/" aria-current={id === start.id ? 'page' : undefined}>{name}</a>
+      <nav aria-label="Main">
+        {points.map((p) => (
+          <a href={`/${p.id}/`} aria-current={p.id === id ? 'page' : undefined}>
+            <span class="nav-score">{p.score}</span> {p.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main id="content" data-page={id}>
+      <div class="stage">
+        <div class="lead"><slot name="lead" /></div>
+        <Court />
+      </div>
+      <slot />
+    </main>
+    <script>
+      import '../scripts/match';
+    </script>
+  </body>
+</html>

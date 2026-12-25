@@ -1,0 +1,11 @@
+---
+import Page from '../layouts/Page.astro';
+import { person } from '../data/content';
+---
+
+<Page id="home">
+  <Fragment slot="lead">
+    <h1>{person.first}<br />{person.last}</h1>
+    <p class="intro">{person.intro}</p>
+  </Fragment>
+</Page>

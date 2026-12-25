@@ -1,0 +1,11 @@
+---
+import { points } from '../data/points';
+interface Props { id: string }
+const point = points.find((p) => p.id === Astro.props.id)!;
+---
+
+<h1>{point.label}</h1>
+<div class="call">
+  <p><strong>{point.score}</strong> {point.call}</p>
+  <button id="replay" class="replay" type="button" hidden>Replay point</button>
+</div>

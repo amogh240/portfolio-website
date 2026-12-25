@@ -1,0 +1,11 @@
+---
+import SectionHead from '../components/SectionHead.astro';
+import Page from '../layouts/Page.astro';
+import { person } from '../data/content';
+---
+
+<Page id="contact">
+  <SectionHead id="contact" slot="lead" />
+  <p class="email"><a href={`mailto:${person.email}`}>{person.email}</a></p>
+  <p class="links">{person.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+</Page>

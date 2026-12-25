@@ -1,0 +1,22 @@
+---
+const surfaces = ['Hard', 'Clay', 'Grass'];
+---
+
+<aside class="court" aria-label="Court" transition:persist="court">
+  <canvas id="court" aria-hidden="true"></canvas>
+  <div class="court-bar">
+    <dl id="score" class="scorebug" data-score="0–0" aria-hidden="true">
+      <div><dt>Ajoy</dt><dd>0</dd></div>
+      <div><dt>Opponent</dt><dd>0</dd></div>
+    </dl>
+    <fieldset class="surfaces">
+      <legend>Court surface</legend>
+      {surfaces.map((s) => (
+        <label>
+          <input type="radio" name="surface" value={s.toLowerCase()} checked={s === 'Hard'} />
+          <span>{s}</span>
+        </label>
+      ))}
+    </fieldset>
+  </div>
+</aside>

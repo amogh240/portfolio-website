@@ -1,0 +1,34 @@
+---
+import SectionHead from '../components/SectionHead.astro';
+import Page from '../layouts/Page.astro';
+import { experience } from '../data/content';
+
+/** Splits on ** so every odd piece is a key result. */
+const pieces = (text: string) => text.split('**');
+---
+
+<Page id="experience">
+  <SectionHead id="experience" slot="lead" />
+  <div class="timeline">
+    <span class="timeline-ball" aria-hidden="true"></span>
+    <ol>
+    {experience.map((job) => (
+      <li class:list={['job', { current: job.current }]}>
+        <div class="job-when">
+          <p>{job.when}</p>
+          <p>{job.where}</p>
+        </div>
+        <article>
+          <h2>{job.name}</h2>
+          <p class="role">{job.role}</p>
+          <ul>{job.points.map((p) => <li>{pieces(p).map((t, i) => (i % 2 ? <strong>{t}</strong> : t))}</li>)}</ul>
+        </article>
+      </li>
+    ))}
+    </ol>
+  </div>
+</Page>
+
+<script>
+  import '../scripts/timeline';
+</script>

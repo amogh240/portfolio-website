@@ -1,0 +1,28 @@
+---
+import SectionHead from '../components/SectionHead.astro';
+import Page from '../layouts/Page.astro';
+import { projects } from '../data/content';
+---
+
+<Page id="projects">
+  <SectionHead id="projects" slot="lead" />
+  <div class="projects">
+    {projects.map((p) => {
+      const Row = p.github ? 'a' : 'article';
+      return (
+        <Row class="project" href={p.github || undefined}>
+          <div>
+            <h2>{p.name}</h2>
+            <p class="when">{p.when}</p>
+          </div>
+          <div>
+            <p class="description">{p.description}</p>
+            <p class="result"><strong>{p.highlight.value}</strong> {p.highlight.label}</p>
+            <ul class="tools" aria-label="Built with">{p.stack.map((tool) => <li>{tool}</li>)}</ul>
+            {p.github && <p class="github">View on GitHub</p>}
+          </div>
+        </Row>
+      );
+    })}
+  </div>
+</Page>

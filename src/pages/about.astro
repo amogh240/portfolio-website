@@ -1,0 +1,13 @@
+---
+import SectionHead from '../components/SectionHead.astro';
+import Page from '../layouts/Page.astro';
+import { about } from '../data/content';
+---
+
+<Page id="about">
+  <SectionHead id="about" slot="lead" />
+  {about.bio.length > 0 && <div class="bio">{about.bio.map((p) => <p>{p}</p>)}</div>}
+  <dl class="facts">
+    {about.facts.map((f) => <div><dt>{f.term}</dt><dd>{f.detail}</dd></div>)}
+  </dl>
+</Page>
